@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193916-76DC-ZhaoPereiraMaFeiCoherenceAssistanceRoofEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a unit vector $\\psi$, set $\\mu(\\psi)=(|\\psi_i|^2)_i$ and $C_f(\\psi)=f(\\mu(\\psi))$. Define the convex-roof coherence and the coherence of assistance by $$C_c(\\rho)=\\inf_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),\\qquad C_a(\\rho)=\\sup_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),$$ where both extrema range over all finite pure-state decompositions of $\\rho$. The paper writes these roofs using a minimum and maximum. Is it true that for every finite dimension $n$, every admissible nonzero $f$, and every mixed density matrix $\\rho$, $$C_c(\\rho)<C_a(\\rho)?$$",
+          "title": "Zhao–Pereira–Ma–Fei’s question on strict inequality between coherence roofs",
+          "value": "The question asks whether assistance can give a strictly larger average coherence for every mixed state and every admissible coherence function. It determines whether mixedness alone ensures a strict separation of the two ensemble roofs."
+        },
+        "zh": {
+          "statement": "对单位向量 $\\psi$，记 $\\mu(\\psi)=(|\\psi_i|^2)_i$，并定义 $C_f(\\psi)=f(\\mu(\\psi))$。相干性的凸顶和辅助相干性分别定义为 $$C_c(\\rho)=\\inf_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),\\qquad C_a(\\rho)=\\sup_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),$$ 其中下确界和上确界均遍历 $\\rho$ 的所有有限纯态分解。原文用最小值和最大值表示这两个顶式延拓。问对于每个有限维数 $n$、每个满足假设的非零 $f$ 以及每个混合密度矩阵 $\\rho$，是否都有 $$C_c(\\rho)<C_a(\\rho)?$$",
+          "title": "Zhao–Pereira–Ma–Fei 关于相干性凸顶与辅助相干性严格不等式的问题",
+          "value": "该问题询问对每个混合态和每个允许的相干函数，辅助是否都能严格提高平均相干性，从而判断混合性本身是否保证两个纯态分解顶式延拓严格分离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ming-Jing Zhao",
+          "Rajesh Pereira",
+          "Teng Ma",
+          "Shao-Ming Fei"
+        ],
+        "locator": "Printed and PDF p. 8, “Relation between the convex roof extension and the least concave majorant extension”, opening paragraph, beginning “The strict relation between the coherence of convex roof and the coherence of assistance”, and the sentence beginning “But a natural question is whether”. The class of functions is defined on p. 3, the coherence vector and convex roof in Eqs. (4)–(5), p. 5, and the coherence of assistance in Eq. (8), p. 6. Corollary 2, p. 9, treats full-rank states.",
+        "path": "README.md",
+        "prior_credit": "Zhao, Pereira, Ma and Fei explicitly pose the universal strict inequality on p. 8 of arXiv:2103.08818v1 (2021). Their Corollary 2 establishes strictness for full-rank states. The fixed TrureTuring declaration result refutes the universal statement with a rank-two density matrix in dimension four and the admissible function $f(p)=1-\\sum_i p_i^2$. All decomposition averages at that witness equal $2/3$, so the infimum and supremum are also attained as the minimum and maximum in the source.",
+        "revision": "9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
+        "sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc"
+      },
+      "state": "preparing",
+      "target_digest": "a85f89a7f70cdf89d756cc55c27f5753b7078793b3938f8eb1ea42a0bfd1634e"
+    }
+  }
 }
