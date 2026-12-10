@@ -24,6 +24,30 @@
           "value": "该问题询问对每个混合态和每个允许的相干函数，辅助是否都能严格提高平均相干性，从而判断混合性本身是否保证两个纯态分解顶式延拓严格分离。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-dimensional trace premise fails and the one-dimensional simplex contains only a vertex. Empty ensembles violate the sum-one condition and zero-weight components contribute zero.",
+        "correspondence": {
+          "conclusion": "The frozen proposition asserts convex-roof coherence strictly below coherence of assistance for all eligible choices. The registered upstream result has the refutation direction.",
+          "correspondence": "The English rendering is exact in the frozen README and the Chinese rendering conveys the same binders, hypotheses, definitions and strict inequality. Squared amplitudes and outer products match the Lean expressions.",
+          "definitions": "The function class, fixed basis, squared-modulus vector and two ensemble roofs follow page 3 and equations (4), (5) and (8). The formal values use real infimum and supremum as stated in the manuscript.",
+          "hypotheses": "The same finite dimension and admissible nonzero function are used in both roofs, and the complex matrix is a positive semidefinite trace-one mixed state. Ensembles use normalized vectors and nonnegative probabilities with sum one.",
+          "reviewer": "site-review-QEfQowg2BOsHyPtuut1iAcniveNO2jRYUk3ilfRZOy8",
+          "scope": "Page 2 foreshadows the page 8 question, and the two page 8 formulations refer to the same strict inequality. Page 9 gives the full-rank result. At the fixed witness the two roof values are attained, so both source conventions agree there.",
+          "source_statement": "Page 8 of arXiv:2103.08818v1 asks whether the strict inequality between convex-roof coherence and coherence of assistance holds for every mixed quantum state. Its standing nonzero function class is on page 3."
+        },
+        "dependencies": "Target.lean uses Mathlib. The disproof handoff fixes TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and cites CoherenceAssistanceRoofEquality.result. Elaboration and proof checking run on the server and topic-repository CI.",
+        "domains": "Finite complex Hilbert spaces with a fixed basis correspond to functions on Fin n with complex values. Real simplex functions are represented by extensions whose behavior on the simplex determines the target.",
+        "evidence": {
+          "audit_sha256": "58ab9eae4d4a3d307c14e0aa29f9662c895b0c9c59484b53c562608de71e2d8e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da45baef647aa047412665095a0f0a19a5c6e425b1a58c3fc94218f6e12fef2b"
+        },
+        "nonvacuity": "The fixed upstream witness has dimension four, rank two and a nonzero admissible quadratic function. It has a finite normalized decomposition and every legal ensemble has average 2/3.",
+        "preparer": "site-publication-9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
+        "reviewer": "site-review-QEfQowg2BOsHyPtuut1iAcniveNO2jRYUk3ilfRZOy8",
+        "source_sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc",
+        "target_digest": "a85f89a7f70cdf89d756cc55c27f5753b7078793b3938f8eb1ea42a0bfd1634e"
+      },
       "source": {
         "authors": [
           "Ming-Jing Zhao",
@@ -37,7 +61,7 @@
         "revision": "9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
         "sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a85f89a7f70cdf89d756cc55c27f5753b7078793b3938f8eb1ea42a0bfd1634e"
     }
   }

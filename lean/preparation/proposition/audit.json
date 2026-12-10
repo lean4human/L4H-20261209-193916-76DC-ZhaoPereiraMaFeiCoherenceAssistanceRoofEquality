@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension one the sole simplex point is a vertex. Its required value zero makes the subsequent nonzeroness premise impossible.",
+      "clause": "function-class",
+      "conclusion": "These predicates determine the function class for which the two roofs are compared, and f is evaluated only at coherence vectors of normalized pure states.",
+      "definitions": "The standard simplex uses real coordinates, nonnegative entries and total mass one. The vectors Pi.single i 1 are exactly its coordinate vertices.",
+      "dependencies": "Mathlib supplies stdSimplex, ConcaveOn, coordinate permutations and Pi.single. An arbitrary extension of f off the simplex supplies a Lean function of the displayed type.",
+      "hypotheses": "Concavity is on the simplex, with symmetry and vanishing at the vertices. The separate hypothesis of a nonzero value on the simplex is retained by the target binder.",
+      "nonvacuity": "At dimension four the quadratic function recorded in the fixed declaration is in the class and is nonzero at the simplex barycenter.",
+      "quantifiers": "For every natural dimension and every real-valued function, permutation invariance ranges over every permutation and every simplex point, and vanishing ranges over every vertex.",
+      "scope_and_credit": "The family is Zhao, Pereira, Ma and Fei’s standing class on page 3. By symmetry their vanishing condition at the first vertex covers every vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An individual zero amplitude contributes a zero probability. A unit coordinate vector yields a simplex vertex and therefore has pure-state coherence zero.",
+      "clause": "pure-state-coherence",
+      "conclusion": "The ensemble value in Target.lean line 28 applies f to coherenceVector, yielding precisely the pure-state value used in both roofs.",
+      "definitions": "The coherence vector uses the complex squared modulus of each amplitude. Applying f to that vector defines the pure-state coherence in each average.",
+      "dependencies": "Complex.normSq gives the squared modulus in Mathlib. The finite sum of these squared moduli is the normalization that places the coherence vector in the simplex.",
+      "hypotheses": "The Hilbert norm requirement is imposed on every ensemble vector by IsDecomposition, so the coherence vector belongs to the probability simplex.",
+      "nonvacuity": "Unit coordinate vectors in positive dimension give valid pure vectors. The fixed four-dimensional witness also uses two normalized vectors with nontrivial coherence values.",
+      "quantifiers": "The coordinate expression holds at every basis index of each pure vector in every ensemble used in either roof.",
+      "scope_and_credit": "The coordinate choice and function evaluation follow page 5, equation (4) and its adjacent definition of the coherence vector in the fixed reference basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero the empty weight sum violates normalization. Zero weights are permitted and contribute zero, with unit normalization still required for their vectors.",
+      "clause": "finite-ensembles",
+      "conclusion": "The same set of all eligible averages feeds both roof operators. The mathematical ensemble index j is represented by Fin k in the Lean summands.",
+      "definitions": "Matrix.vecMulVec applied to a vector and its coordinatewise conjugate is the rank-one outer product. The value set records the weighted sum of pure-state coherences.",
+      "dependencies": "The target uses Mathlib finite sums and vecMulVec with the conjugated vector. The fixed upstream file uses the definitionally matching rankOneDensity.",
+      "hypotheses": "Weights are real and nonnegative with sum one. Every vector is a unit vector and the weighted rank-one matrices must sum to the given matrix.",
+      "nonvacuity": "A spectral decomposition of a positive semidefinite trace-one matrix supplies a finite ensemble. The upstream witness also has an explicit two-vector ensemble.",
+      "quantifiers": "For a fixed f and density matrix, every finite length k, weight family and indexed family of vectors satisfying IsDecomposition contributes its average.",
+      "scope_and_credit": "Equations (5) and (8) range over all pure-state decompositions of the given density matrix. The finite treatment retains arbitrary finite ensemble lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton value set yields equality and supplies both extrema. The paper’s minimum and maximum agree with the Lean operators wherever the corresponding extrema are attained.",
+      "clause": "roof-operators",
+      "conclusion": "Strict comparison puts the lower roof on the left and the upper roof on the right. On the fixed witness both equal the single attainable value 2/3.",
+      "definitions": "The convex roof is the infimum and coherence of assistance is the supremum. The source writes the attained-extremum notation minimum and maximum.",
+      "dependencies": "Mathlib supplies real sInf and sSup. The fixed refutation uses their singleton identities, whose applicability follows from the upstream decomposition-value identity.",
+      "hypotheses": "The input ensembles consist of normalized pure states with probabilities and a common density matrix, and the same function f is used for every summand.",
+      "nonvacuity": "The witness has an explicit normalized two-term decomposition. Its set of averages is exactly the singleton containing 2/3 by the fixed upstream declaration’s lemmas.",
+      "quantifiers": "For each fixed admissible f and mixed state, the infimum and supremum take all values from the same decomposition set with unrestricted finite length.",
+      "scope_and_credit": "Page 5 equation (5) and page 6 equation (8) fix both operators. The admitted scope here uses infimum and supremum, with attainment verified at the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-dimensional matrix has trace zero. A one-dimensional trace-one state is pure, and a higher-dimensional state can be mixed with a nontrivial kernel.",
+      "clause": "mixed-density-matrix",
+      "conclusion": "Every mixed state in the source’s sense enters the roof comparison, including rank-deficient mixed states such as the fixed four-dimensional witness.",
+      "definitions": "IsMixed is the conjunction of positive semidefiniteness, trace one, and trace of the matrix square different from one. The latter condition is the purity criterion.",
+      "dependencies": "Mathlib provides complex matrices, positive semidefiniteness, trace and matrix multiplication. The source identification of mixedness uses the density-matrix purity criterion.",
+      "hypotheses": "The eigenvalues of a positive semidefinite trace-one matrix are nonnegative and sum to one. Their squared sum equals one exactly for a rank-one density matrix.",
+      "nonvacuity": "The upstream witness_mixed checks all three conjuncts for its state, which is a half-scaled rank-two projection and has purity one half.",
+      "quantifiers": "For each dimension and allowed function the target ranges over every finite square complex matrix satisfying the mixed-state predicate.",
+      "scope_and_credit": "Page 8 asks about all mixed quantum states. Page 9 Corollary 2 gives strictness on the full-rank case and the question retains the broader mixed-state domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions zero and one supply no counterexample to the claim because the hypotheses there are impossible. Corollary 2 covers the full-rank subcase of interest.",
+      "clause": "universal-strict-gap",
+      "conclusion": "The registered proposition is the positive universal strict inequality. The fixed declaration result has the type of its negation after unfolding the corresponding definitions.",
+      "definitions": "The target unfolds to the strict relation between the convex roof and coherence of assistance, using the scoped function class and finite ensembles of the original question.",
+      "dependencies": "Target.lean imports Mathlib only. The separate administrator disproof imports the fixed TrureTuring module and invokes its result directly.",
+      "hypotheses": "The function is symmetric, concave, zero at simplex vertices and nonzero at some simplex point. The state must be positive semidefinite, have trace one and be mixed.",
+      "nonvacuity": "The fixed four-dimensional instance supplies a nonzero admissible function and a rank-two mixed state with a common attained roof value equal to 2/3.",
+      "quantifiers": "The binders are universal in dimension, function and state. The existential premise concerns a single nonzero value of each fixed function on the simplex.",
+      "scope_and_credit": "The four paper authors pose the universal question on page 8 and prove the full-rank case in Corollary 2. The fixed TrureTuring result supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da45baef647aa047412665095a0f0a19a5c6e425b1a58c3fc94218f6e12fef2b",
+  "repository": "lean4human/L4H-20261209-193916-76DC-ZhaoPereiraMaFeiCoherenceAssistanceRoofEquality",
+  "reviewer_operation": "site-review-QEfQowg2BOsHyPtuut1iAcniveNO2jRYUk3ilfRZOy8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and hypotheses account for the page 8 universal question, the standing function class on page 3, the pure-state vector and convex roof on page 5, and the assistance roof on page 6. The clauses cover the function and state quantifiers, nonzeroness, the full ensemble domain, and the strict direction. The paper’s full-rank result is a subcase. The frozen README records the choice of infimum and supremum. The fixed witness attains the common value under both conventions.",
+  "source_digest": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc",
+  "target_id": "proposition"
+}

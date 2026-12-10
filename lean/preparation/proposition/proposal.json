@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega_n=\\{p\\in\\mathbb{R}^n:p_i\\ge 0,\\ \\sum_i p_i=1\\}$. Let $f:\\Omega_n\\to\\mathbb{R}$ be concave and invariant under coordinate permutations, vanish at each simplex vertex",
+      "id": "function-class",
+      "lean_fragment": "def ZhaoPereiraMaFeiCoherence.IsCoherenceFunction {n : ℕ} (f : (Fin n → ℝ) → ℝ) : Prop :=\n  ConcaveOn ℝ (stdSimplex ℝ (Fin n)) f ∧\n    (∀ σ : Equiv.Perm (Fin n), ∀ p ∈ stdSimplex ℝ (Fin n), f (p ∘ σ) = f p) ∧\n    ∀ i : Fin n, f (Pi.single i 1) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi$, set $\\mu(\\psi)=(|\\psi_i|^2)_i$ and $C_f(\\psi)=f(\\mu(\\psi))$.",
+      "id": "pure-state-coherence",
+      "lean_fragment": "noncomputable def ZhaoPereiraMaFeiCoherence.coherenceVector {n : ℕ} (ψ : Fin n → ℂ) : Fin n → ℝ :=\n  fun i => Complex.normSq (ψ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider every finite pure-state decomposition $\\rho=\\sum_j p_j|\\psi_j\\rangle\\langle\\psi_j|$ with $p_j\\ge 0$, $\\sum_j p_j=1$ and $\\sum_i|\\psi_{j,i}|^2=1$ for every $j$.",
+      "id": "finite-ensembles",
+      "lean_fragment": "def ZhaoPereiraMaFeiCoherence.IsDecomposition {n : ℕ}\n    (ρ : Matrix (Fin n) (Fin n) ℂ) (k : ℕ)\n    (p : Fin k → ℝ) (ψ : Fin k → Fin n → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\n/-- All averages over the pure-state decompositions of the density matrix. -/\ndef ZhaoPereiraMaFeiCoherence.decompositionValues {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : Set ℝ :=\n  {x | ∃ k p ψ, ZhaoPereiraMaFeiCoherence.IsDecomposition ρ k p ψ ∧\n    x = ∑ j, p j * f (ZhaoPereiraMaFeiCoherence.coherenceVector (ψ j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the convex-roof coherence and the coherence of assistance by $$C_c(\\rho)=\\inf_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),\\qquad C_a(\\rho)=\\sup_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),$$ where both extrema range over all finite pure-state decompositions of $\\rho$. The paper writes these roofs using a minimum and maximum.",
+      "id": "roof-operators",
+      "lean_fragment": "noncomputable def ZhaoPereiraMaFeiCoherence.convexRoof {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sInf (ZhaoPereiraMaFeiCoherence.decompositionValues f ρ)\n\nnoncomputable def ZhaoPereiraMaFeiCoherence.assistance {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sSup (ZhaoPereiraMaFeiCoherence.decompositionValues f ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho$ be a mixed density matrix on $\\mathbb{C}^n$, so $\\rho\\succeq 0$, $\\operatorname{tr}(\\rho)=1$ and $\\operatorname{tr}(\\rho^2)\\ne 1$.",
+      "id": "mixed-density-matrix",
+      "lean_fragment": "def ZhaoPereiraMaFeiCoherence.IsMixed {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1 ∧ (ρ * ρ).trace ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every finite dimension $n$, every admissible nonzero $f$, and every mixed density matrix $\\rho$, $$C_c(\\rho)<C_a(\\rho)?$$",
+      "id": "universal-strict-gap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ f : (Fin n → ℝ) → ℝ, ZhaoPereiraMaFeiCoherence.IsCoherenceFunction f →\n    (∃ p ∈ stdSimplex ℝ (Fin n), f p ≠ 0) →\n    ∀ ρ : Matrix (Fin n) (Fin n) ℂ, ZhaoPereiraMaFeiCoherence.IsMixed ρ →\n      ZhaoPereiraMaFeiCoherence.convexRoof f ρ < ZhaoPereiraMaFeiCoherence.assistance f ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the universal strict comparison and the common ensemble domain. The recorded four-dimensional mixed witness gives the same attainable value to both roofs.",
+      "credit": "Ming-Jing Zhao, Rajesh Pereira, Teng Ma and Shao-Ming Fei posed the universal question on page 8 of arXiv:2103.08818v1 in 2021 and proved the full-rank case. The fixed TrureTuring declaration supplies the refutation.",
+      "motivation": "Mixed-state ensembles can produce different average coherence. The question tests whether mixedness alone guarantees a strict increase when assistance is available for every allowed pure-state coherence function.",
+      "statement": "For a unit vector $\\psi$, set $\\mu(\\psi)=(|\\psi_i|^2)_i$ and $C_f(\\psi)=f(\\mu(\\psi))$. Define the convex-roof coherence and the coherence of assistance by $$C_c(\\rho)=\\inf_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),\\qquad C_a(\\rho)=\\sup_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),$$ where both extrema range over all finite pure-state decompositions of $\\rho$. The paper writes these roofs using a minimum and maximum. Is it true that for every finite dimension $n$, every admissible nonzero $f$, and every mixed density matrix $\\rho$, $$C_c(\\rho)<C_a(\\rho)?$$",
+      "title": "Zhao–Pereira–Ma–Fei’s question on strict inequality between coherence roofs"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定严格不等式的全称范围与共同的纯态分解域。登记的四维混合态反例使两种延拓取得同一个值。",
+      "credit": "Ming-Jing Zhao、Rajesh Pereira、Teng Ma 和 Shao-Ming Fei 在 2021 年预印本 arXiv:2103.08818v1 第 8 页提出这一全称问题，并证明满秩情形。固定 TrureTuring 声明给出否证。",
+      "motivation": "混合态可以有不同的纯态分解。该问题考察对每个允许的纯态相干函数，混合性本身是否足以保证辅助带来严格更大的平均相干性。",
+      "statement": "对单位向量 $\\psi$，记 $\\mu(\\psi)=(|\\psi_i|^2)_i$，并定义 $C_f(\\psi)=f(\\mu(\\psi))$。相干性的凸顶和辅助相干性分别定义为 $$C_c(\\rho)=\\inf_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),\\qquad C_a(\\rho)=\\sup_{\\{p_j,\\psi_j\\}}\\sum_j p_j C_f(\\psi_j),$$ 其中下确界和上确界均遍历 $\\rho$ 的所有有限纯态分解。原文用最小值和最大值表示这两个顶式延拓。问对于每个有限维数 $n$、每个满足假设的非零 $f$ 以及每个混合密度矩阵 $\\rho$，是否都有 $$C_c(\\rho)<C_a(\\rho)?$$",
+      "title": "Zhao–Pereira–Ma–Fei 关于相干性凸顶与辅助相干性严格不等式的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193916-76DC-ZhaoPereiraMaFeiCoherenceAssistanceRoofEquality",
+  "review_scope": {
+    "boundary_cases": "The zero-dimensional trace premise fails and the one-dimensional simplex contains only a vertex. Empty ensembles violate the sum-one condition and zero-weight components contribute zero.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts convex-roof coherence strictly below coherence of assistance for all eligible choices. The registered upstream result has the refutation direction.",
+      "correspondence": "The English rendering is exact in the frozen README and the Chinese rendering conveys the same binders, hypotheses, definitions and strict inequality. Squared amplitudes and outer products match the Lean expressions.",
+      "definitions": "The function class, fixed basis, squared-modulus vector and two ensemble roofs follow page 3 and equations (4), (5) and (8). The formal values use real infimum and supremum as stated in the manuscript.",
+      "hypotheses": "The same finite dimension and admissible nonzero function are used in both roofs, and the complex matrix is a positive semidefinite trace-one mixed state. Ensembles use normalized vectors and nonnegative probabilities with sum one.",
+      "reviewer": "site-review-QEfQowg2BOsHyPtuut1iAcniveNO2jRYUk3ilfRZOy8",
+      "scope": "Page 2 foreshadows the page 8 question, and the two page 8 formulations refer to the same strict inequality. Page 9 gives the full-rank result. At the fixed witness the two roof values are attained, so both source conventions agree there.",
+      "source_statement": "Page 8 of arXiv:2103.08818v1 asks whether the strict inequality between convex-roof coherence and coherence of assistance holds for every mixed quantum state. Its standing nonzero function class is on page 3."
+    },
+    "dependencies": "Target.lean uses Mathlib. The disproof handoff fixes TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and cites CoherenceAssistanceRoofEquality.result. Elaboration and proof checking run on the server and topic-repository CI.",
+    "domains": "Finite complex Hilbert spaces with a fixed basis correspond to functions on Fin n with complex values. Real simplex functions are represented by extensions whose behavior on the simplex determines the target.",
+    "nonvacuity": "The fixed upstream witness has dimension four, rank two and a nonzero admissible quadratic function. It has a finite normalized decomposition and every legal ensemble has average 2/3.",
+    "preparer": "site-publication-9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
+    "reviewer": "site-review-QEfQowg2BOsHyPtuut1iAcniveNO2jRYUk3ilfRZOy8",
+    "source_sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc",
+    "target_digest": "a85f89a7f70cdf89d756cc55c27f5753b7078793b3938f8eb1ea42a0bfd1634e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ming-Jing Zhao",
+      "Rajesh Pereira",
+      "Teng Ma",
+      "Shao-Ming Fei"
+    ],
+    "locator": "Printed and PDF p. 8, “Relation between the convex roof extension and the least concave majorant extension”, opening paragraph, beginning “The strict relation between the coherence of convex roof and the coherence of assistance”, and the sentence beginning “But a natural question is whether”. The class of functions is defined on p. 3, the coherence vector and convex roof in Eqs. (4)–(5), p. 5, and the coherence of assistance in Eq. (8), p. 6. Corollary 2, p. 9, treats full-rank states.",
+    "path": "README.md",
+    "prior_credit": "Zhao, Pereira, Ma and Fei explicitly pose the universal strict inequality on p. 8 of arXiv:2103.08818v1 (2021). Their Corollary 2 establishes strictness for full-rank states. The fixed TrureTuring declaration result refutes the universal statement with a rank-two density matrix in dimension four and the admissible function $f(p)=1-\\sum_i p_i^2$. All decomposition averages at that witness equal $2/3$, so the infimum and supremum are also attained as the minimum and maximum in the source.",
+    "revision": "9159669c5b554c4ca8f29c5f810cfb6e9c014bbf",
+    "sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc"
+  },
+  "source_digest": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc",
+  "sources": {
+    "README.md": {
+      "sha256": "ac07347a5d5214cfab4bacc20384e09eece5a1bc5f6b5ba7e9375d4c78c2b7bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\nopen Matrix\n\n/-- Symmetric concave functions on the probability simplex that vanish at its vertices. -/\ndef ZhaoPereiraMaFeiCoherence.IsCoherenceFunction {n : ℕ} (f : (Fin n → ℝ) → ℝ) : Prop :=\n  ConcaveOn ℝ (stdSimplex ℝ (Fin n)) f ∧\n    (∀ σ : Equiv.Perm (Fin n), ∀ p ∈ stdSimplex ℝ (Fin n), f (p ∘ σ) = f p) ∧\n    ∀ i : Fin n, f (Pi.single i 1) = 0\n\n/-- The squared amplitudes of a pure state in the reference basis. -/\nnoncomputable def ZhaoPereiraMaFeiCoherence.coherenceVector {n : ℕ} (ψ : Fin n → ℂ) : Fin n → ℝ :=\n  fun i => Complex.normSq (ψ i)\n\n/-- Finite ensembles of normalized pure states with the given density matrix. -/\ndef ZhaoPereiraMaFeiCoherence.IsDecomposition {n : ℕ}\n    (ρ : Matrix (Fin n) (Fin n) ℂ) (k : ℕ)\n    (p : Fin k → ℝ) (ψ : Fin k → Fin n → ℂ) : Prop :=\n  (∀ j, 0 ≤ p j) ∧ (∑ j, p j) = 1 ∧\n    (∀ j, ∑ i, Complex.normSq (ψ j i) = 1) ∧\n    ρ = ∑ j, (p j : ℂ) • Matrix.vecMulVec (ψ j) (star (ψ j))\n\n/-- All averages over the pure-state decompositions of the density matrix. -/\ndef ZhaoPereiraMaFeiCoherence.decompositionValues {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : Set ℝ :=\n  {x | ∃ k p ψ, ZhaoPereiraMaFeiCoherence.IsDecomposition ρ k p ψ ∧\n    x = ∑ j, p j * f (ZhaoPereiraMaFeiCoherence.coherenceVector (ψ j))}\n\nnoncomputable def ZhaoPereiraMaFeiCoherence.convexRoof {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sInf (ZhaoPereiraMaFeiCoherence.decompositionValues f ρ)\n\nnoncomputable def ZhaoPereiraMaFeiCoherence.assistance {n : ℕ}\n    (f : (Fin n → ℝ) → ℝ) (ρ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  sSup (ZhaoPereiraMaFeiCoherence.decompositionValues f ρ)\n\n/-- A density matrix with purity different from one. -/\ndef ZhaoPereiraMaFeiCoherence.IsMixed {n : ℕ} (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1 ∧ (ρ * ρ).trace ≠ 1\n\n/-- The universal strict inequality asked in arXiv:2103.08818v1, p. 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ f : (Fin n → ℝ) → ℝ, ZhaoPereiraMaFeiCoherence.IsCoherenceFunction f →\n    (∃ p ∈ stdSimplex ℝ (Fin n), f p ≠ 0) →\n    ∀ ρ : Matrix (Fin n) (Fin n) ℂ, ZhaoPereiraMaFeiCoherence.IsMixed ρ →\n      ZhaoPereiraMaFeiCoherence.convexRoof f ρ < ZhaoPereiraMaFeiCoherence.assistance f ρ\n",
+    "state": "preparing",
+    "target_digest": "a85f89a7f70cdf89d756cc55c27f5753b7078793b3938f8eb1ea42a0bfd1634e"
+  },
+  "target_id": "proposition"
+}
